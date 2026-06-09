@@ -60,7 +60,7 @@ def main():
         print("Это событие не является Pull Request. Выход.")
         sys.exit(1)
 
-    pr = repo.get_pull_request(pr_number)
+    pr = repo.get_pull(pr_number)
 
     run_semgrep()
 
