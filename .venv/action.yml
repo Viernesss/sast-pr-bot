@@ -1,0 +1,29 @@
+name: 'Easy SAST PR Bot'
+description: 'Автоматический аудит безопасности измененного кода с помощью Semgrep'
+author: 'Viernesss'
+
+inputs:
+  github_token:
+    description: 'Встроенный токен GitHub для отправки комментариев'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Install Dependencies
+      shell: bash
+      run: |
+        pip install -r ${{ github.action_path }}/requirements.txt
+        pip install semgrep
+
+    - name: Run Analyser Script
+      shell: bash
+      env:
+        INPUT_GITHUB_TOKEN: ${{ inputs.github_token }}
+        GITHUB_ACTION_PATH: ${{ github.action_path }}
+      run: python ${{ github.action_path }}/main.py
